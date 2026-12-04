@@ -75,10 +75,6 @@ impl std::ops::Index<usize> for CharacterMatrix {
 }
 
 impl CharacterMatrix {
-    fn item_at_row_column(&self, row: usize, col: usize) -> Option<char> {
-        // `.get()` safely returns `None` if `row` is out of bounds
-        self.rows.get(row)?.get(col).copied()
-    }
     
     fn width(&self) -> usize {
         self.rows[0].len()
