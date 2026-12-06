@@ -21,10 +21,23 @@ fn main() -> Result<(), std::num::ParseIntError> {
 
     let mut total_instructions = 0;
 
+    let mut computed_instructions = HashMap::<String,usize>::new();
+
     for line in &contents {
+        println!("{}", line);
+
+        if( computed_instructions.contains_key(line) ) {
+            println!("Precomputed instructions: {:?}", computed_instructions[line]);
+            total_instructions += computed_instructions[line];
+            continue;
+        }
+
         let num_instructions = compute_num_instructions( line );
 
-        println!("Instructions needed for line: {:?} is: {:?}", line, num_instructions);
+        println!("Instructions needed: {:?}", num_instructions);
+
+        computed_instructions.insert( line.clone(), num_instructions );
+
         total_instructions += num_instructions;
     }
 
